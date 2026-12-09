@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Offline Runner — Funky Minimalist Arcade</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet" />
   <style>
     :root {
       --bg: #1e1d26;
@@ -26,7 +29,8 @@
       box-sizing: border-box;
     }
 
-    html, body {
+    html,
+    body {
       margin: 0;
       padding: 0;
       background-color: var(--bg);
@@ -333,8 +337,15 @@
     }
 
     @keyframes popIn {
-      0% { transform: scale(0.85); opacity: 0; }
-      100% { transform: scale(1); opacity: 1; }
+      0% {
+        transform: scale(0.85);
+        opacity: 0;
+      }
+
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
     }
 
     .leaderboard-meta {
@@ -388,9 +399,17 @@
       color: var(--muted);
     }
 
-    .leaderboard-row:nth-child(1) .lb-rank { color: var(--gold); }
-    .leaderboard-row:nth-child(2) .lb-rank { color: var(--mint); }
-    .leaderboard-row:nth-child(3) .lb-rank { color: var(--coral); }
+    .leaderboard-row:nth-child(1) .lb-rank {
+      color: var(--gold);
+    }
+
+    .leaderboard-row:nth-child(2) .lb-rank {
+      color: var(--mint);
+    }
+
+    .leaderboard-row:nth-child(3) .lb-rank {
+      color: var(--coral);
+    }
 
     .lb-icon {
       display: inline-flex;
@@ -597,6 +616,7 @@
     }
   </style>
 </head>
+
 <body>
   <main class="app-shell">
     <!-- Top Setup Bar (Zero PII) -->
@@ -604,34 +624,34 @@
       <div class="animal-selector" role="group" aria-label="Choose runner character">
         <button type="button" class="animal-btn active" data-animal="rex" aria-pressed="true">
           <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="#7ce0c3" d="M12 3h7v5h-3v2h2v3h-3v4h-2v4h-2v-4H9v4H7v-5H5v-2H3v-3h3v2h2V8h4V3z"/>
-            <rect x="13" y="4.5" width="5" height="2.4" rx="0.8" fill="#1e1d26" stroke="#ff7b7b" stroke-width="0.9"/>
+            <path fill="#7ce0c3" d="M12 3h7v5h-3v2h2v3h-3v4h-2v4h-2v-4H9v4H7v-5H5v-2H3v-3h3v2h2V8h4V3z" />
+            <rect x="13" y="4.5" width="5" height="2.4" rx="0.8" fill="#1e1d26" stroke="#ff7b7b" stroke-width="0.9" />
           </svg>
           <span>Shades Rex</span>
         </button>
         <button type="button" class="animal-btn" data-animal="cat" aria-pressed="false">
           <svg viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="11" r="8" fill="rgba(184,169,255,0.22)" stroke="#b8a9ff" stroke-width="1.5"/>
-            <path fill="#f3f1fa" d="M8 8l1.5 2.5h5L16 8v7a4 4 0 0 1-8 0V8z"/>
-            <rect x="9" y="11" width="6" height="2" rx="1" fill="#f6c96b"/>
+            <circle cx="12" cy="11" r="8" fill="rgba(184,169,255,0.22)" stroke="#b8a9ff" stroke-width="1.5" />
+            <path fill="#f3f1fa" d="M8 8l1.5 2.5h5L16 8v7a4 4 0 0 1-8 0V8z" />
+            <rect x="9" y="11" width="6" height="2" rx="1" fill="#f6c96b" />
           </svg>
           <span>Astro Cat</span>
         </button>
         <button type="button" class="animal-btn" data-animal="fox" aria-pressed="false">
           <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="#ff7b7b" d="M5 5l4 4h6l4-4v9a6 6 0 0 1-14 0V5z"/>
-            <path fill="#f6c96b" d="M9 14l3 4 3-4H9z"/>
-            <rect x="7.5" y="10.5" width="9" height="2.2" rx="1" fill="#1e1d26"/>
+            <path fill="#ff7b7b" d="M5 5l4 4h6l4-4v9a6 6 0 0 1-14 0V5z" />
+            <path fill="#f6c96b" d="M9 14l3 4 3-4H9z" />
+            <rect x="7.5" y="10.5" width="9" height="2.2" rx="1" fill="#1e1d26" />
           </svg>
           <span>Neon Fox</span>
         </button>
         <button type="button" class="animal-btn" data-animal="capy" aria-pressed="false">
           <svg viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="4" y="8" width="16" height="11" rx="5" fill="#f6c96b"/>
-            <circle cx="12" cy="6.5" r="2.2" fill="#ff9f43"/>
-            <path d="M12 4.3c.8-1 2-1 2.4-.2" stroke="#7ce0c3" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-            <line x1="9" y1="12.5" x2="11.5" y2="12.5" stroke="#1e1d26" stroke-width="1.6" stroke-linecap="round"/>
-            <line x1="14" y1="12.5" x2="16.5" y2="12.5" stroke="#1e1d26" stroke-width="1.6" stroke-linecap="round"/>
+            <rect x="4" y="8" width="16" height="11" rx="5" fill="#f6c96b" />
+            <circle cx="12" cy="6.5" r="2.2" fill="#ff9f43" />
+            <path d="M12 4.3c.8-1 2-1 2.4-.2" stroke="#7ce0c3" stroke-width="1.5" fill="none" stroke-linecap="round" />
+            <line x1="9" y1="12.5" x2="11.5" y2="12.5" stroke="#1e1d26" stroke-width="1.6" stroke-linecap="round" />
+            <line x1="14" y1="12.5" x2="16.5" y2="12.5" stroke="#1e1d26" stroke-width="1.6" stroke-linecap="round" />
           </svg>
           <span>Chill Capy</span>
         </button>
@@ -639,17 +659,10 @@
 
       <div class="alias-group">
         <label class="alias-label" for="aliasInput">Alias</label>
-        <input
-          id="aliasInput"
-          class="alias-input"
-          type="text"
-          maxlength="14"
-          autocomplete="off"
-          spellcheck="false"
-          placeholder="Guest_000"
-          aria-label="Anonymous player alias"
-        />
-        <button type="button" id="muteBtn" class="mute-btn" title="Toggle 8-bit sound" aria-label="Toggle 8-bit sound">🔊</button>
+        <input id="aliasInput" class="alias-input" type="text" maxlength="14" autocomplete="off" spellcheck="false"
+          placeholder="Guest_000" aria-label="Anonymous player alias" />
+        <button type="button" id="muteBtn" class="mute-btn" title="Toggle 8-bit sound"
+          aria-label="Toggle 8-bit sound">🔊</button>
       </div>
     </section>
 
@@ -711,18 +724,18 @@
         If it brightened your offline break, you can optionally chip in to help cover serverless hosting costs.
       </p>
       <div class="support-links">
-        <a class="support-link" href="https://buymeacoffee.com/offlinerunner" target="_blank" rel="noopener noreferrer">
+        <a class="support-link" href="https://buymeacoffee.com/generaltd" target="_blank" rel="noopener noreferrer">
           <span>☕ Buy Me a Coffee</span>
           <span class="support-tag">buymeacoffee.com</span>
         </a>
-        <a class="support-link" href="upi://pay?pa=offlinerunner@upi&pn=OfflineRunner&cu=INR" rel="noopener noreferrer">
+        <!-- <a class="support-link" href="upi://pay?pa=offlinerunner@upi&pn=OfflineRunner&cu=INR" rel="noopener noreferrer">
           <span>⚡ Instant UPI Tip</span>
           <span class="support-tag">UPI</span>
         </a>
         <a class="support-link" href="https://donate.stripe.com/test_offlinerunner" target="_blank" rel="noopener noreferrer">
           <span>💳 Support via Stripe</span>
           <span class="support-tag">Card / Apple Pay</span>
-        </a>
+        </a> -->
       </div>
     </div>
   </div>
@@ -880,7 +893,7 @@
           audioCtx = new Ctx();
         }
         if (audioCtx && audioCtx.state === 'suspended') {
-          audioCtx.resume().catch(() => {});
+          audioCtx.resume().catch(() => { });
         }
       }
 
@@ -1779,4 +1792,5 @@
     })();
   </script>
 </body>
+
 </html>
