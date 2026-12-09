@@ -19,6 +19,7 @@ const DEFAULT_SCORES = [
 let memoryScores = null;
 let supabaseClient = null;
 const rateBuckets = new Map();
+const presenceMap = new Map();
 
 function getSupabaseClient() {
   if (supabaseClient) return supabaseClient;
@@ -130,10 +131,23 @@ function checkRateLimit(ip, limit = 20, windowMs = 60_000) {
   };
 }
 
+function recordPresence(sessionId) {
+  const now = Date.now();
+  const cutoff = now - 45_000;
+  for (const [id, ts] of presenceMap.entries()) {
+    if (ts < cutoff) presenceMap.delete(id);
+  }
+  if (sessionId) {
+    presenceMap.set(sessionId, now);
+  }
+  return Math.max(1, presenceMap.size);
+}
+
 module.exports = {
   VALID_ANIMALS,
   getSupabaseClient,
   getTopLeaderboard,
   recordScore,
-  checkRateLimit
+  checkRateLimit,
+  recordPresence
 };
